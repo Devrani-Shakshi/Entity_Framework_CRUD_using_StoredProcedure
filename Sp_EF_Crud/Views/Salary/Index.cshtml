@@ -1,0 +1,101 @@
+﻿ @model IEnumerable<Sp_EF_Crud.Models.Salary>
+
+<div class="container my-5">
+    <div class="card-body text-center">
+        <h4 class="card-title">.... Saalary List ....</h4>
+        <p class="card-text">Saalary table Having  all Saalary list ..... </p>
+    </div>
+    <div class="card">
+        <p>
+            <button id="btnCreateSalary" class="btn btn-outline-info">Add Salary + </button>
+        </p>
+
+
+        @* <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white py-3">
+                <h5 class="mb-0">Employee Management</h5>
+            </div>
+
+            @* SHOWING FETCHED DATA OF PAGINATION " Showing 1 to 10 of 50 entries " *@
+
+
+
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.SalaryId)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Name)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Date)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Amount)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.EmployeeId)
+                    </th>
+                    <th></th>
+                </tr>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.SalaryId)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Name)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Date)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Amount)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.EmployeeId)
+                        </td>
+                        
+                        <td>
+                            <button class="btn btn-primary btn-sm btn-edit-Salary me-1" data-id="@item.SalaryId">Edit</button>
+                            <button class="btn btn-danger btn-sm btn-delete-Salary" data-id="@item.SalaryId">Delete</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+            @* <div class="card-footer bg-white py-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="btn-group">
+                        @if (Model.CurrentPageIndex > 1)
+                        {
+                            <a asp-action="Index" asp-route-pageIndex="1" class="btn btn-outline-secondary btn-sm">First</a>
+                            <a asp-action="Index" asp-route-pageIndex="@(Model.CurrentPageIndex - 1)" class="btn btn-outline-secondary btn-sm">Previous</a>
+                        }
+
+                        @for (int i = Math.Max(1, Model.CurrentPageIndex - 1); i <= Math.Min(Model.TotalPages, Model.CurrentPageIndex + 1); i++)
+                        {
+                            <a asp-action="Index" asp-route-pageIndex="@i"
+                               class="btn btn-sm @(i == Model.CurrentPageIndex ? "btn-primary active" : "btn-outline-secondary")">@i</a>
+                        }
+
+                        @if (Model.CurrentPageIndex < Model.TotalPages)
+                        {
+                            <a asp-action="Index" asp-route-pageIndex="@(Model.CurrentPageIndex + 1)" class="btn btn-outline-secondary btn-sm">Next</a>
+                            <a asp-action="Index" asp-route-pageIndex="@Model.TotalPages" class="btn btn-outline-secondary btn-sm">Last</a>
+                        }
+                    </div>
+                    <span class="small text-muted">Page @Model.CurrentPageIndex of @Model.TotalPages</span>
+                </div>
+            </div> *@
+        </div>
+    </div>
+</div>
+
+<div id="modalPlaceholderr"></div>
+
+<partial name="_Model" />

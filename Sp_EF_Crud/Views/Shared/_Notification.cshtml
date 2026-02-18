@@ -1,0 +1,26 @@
+﻿@if (TempData["success"] != null)
+{
+    <script type="text/javascript">
+        // Use a small delay or check to ensure toastr-logic.js is loaded
+        window.addEventListener('load', function () {
+            if (typeof ToastNotification !== 'undefined') {
+                ToastNotification.show('success', '@TempData["success"]');
+            } else {
+                toastr.success('@TempData["success"]');
+            }
+        });
+    </script>
+}
+
+@if (TempData["error"] != null)
+{
+    <script type="text/javascript">
+        window.addEventListener('load', function () {
+            if (typeof ToastNotification !== 'undefined') {
+                ToastNotification.show('error', '@TempData["error"]');
+            } else {
+                toastr.error('@TempData["error"]');
+            }
+        });
+    </script>
+}

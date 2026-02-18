@@ -1,0 +1,42 @@
+﻿@model Sp_EF_Crud.Models.Salary
+
+<div class="modal fade" id="Edit_Model_Salary" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header text-bg-info">
+                <h5 class="modal-title">  Edit Salary </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "SalaryEditForm" }))
+            {
+                <div class="modal-body">
+                    @* Validation Summary for all errors *@
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                    @* <input type="hidden" asp-for="Id" /> *@
+
+                    @Html.HiddenFor(m => m.SalaryId)
+                    @Html.HiddenFor(m => m.EmployeeId)
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.Date, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.Date, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                        @Html.ValidationMessageFor(m => m.Date, "", new { @class = "text-danger" })
+                    </div>
+
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.Amount, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.Amount, new { @class = "form-control", type = "number" })
+                        @Html.ValidationMessageFor(m => m.Amount, "", new { @class = "text-danger" })
+                    </div>                
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary"> Edit Employee</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
